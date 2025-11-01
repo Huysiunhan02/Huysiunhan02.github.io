@@ -1,0 +1,24 @@
+[
+  {
+    "id": "ngoc",
+    "name": "Ngọc",
+    "image": "images/ngoc.jpg",
+    "relationship": "Bạn thân",
+    "memories": [
+      "Gặp lần đầu ở câu lạc bộ trường.",
+      "Cùng nhau đi phượt Đà Lạt năm 2023.",
+      "Thường cùng tán dóc về phim và nhạc indie."
+    ]
+  },
+  {
+    "id": "minh",
+    "name": "Minh",
+    "image": "images/minh.jpg",
+    "relationship": "Đồng nghiệp",
+    "memories": [
+      "Cùng làm dự án đầu tiên tại công ty.",
+      "Người chỉ tôi cách tối ưu code JS.",
+      "Cà phê buổi sáng mỗi thứ Hai ☕."
+    ]
+  }
+]

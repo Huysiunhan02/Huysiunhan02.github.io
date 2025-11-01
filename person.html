@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kỷ niệm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="background:#fff0f6;">
+
+  <a href="index.html">⬅ Quay lại bản đồ</a>
+
+  <div id="content" style="max-width:600px;margin:auto;text-align:left;padding:20px;">
+    <h1>Đang tải...</h1>
+  </div>
+
+  <script>
+    async function loadPerson() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const res = await fetch("data/people.json");
+      const data = await res.json();
+      const person = data.find(p => p.id === id);
+
+      const div = document.getElementById("content");
+      if (!person) {
+        div.innerHTML = "<h1>Không tìm thấy người này 🥲</h1>";
+        return;
+      }
+
+      div.innerHTML = `
+        <h1>Kỷ niệm với ${person.name} 💞</h1>
+        <img src="${person.image}" style="width:100%;border-radius:10px;margin-top:10px;">
+        <p><strong>Mối quan hệ:</strong> ${person.relationship}</p>
+        <ul>
+          ${person.memories.map(m => `<li>${m}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    loadPerson();
+  </script>
+
+</body>
+</html>
